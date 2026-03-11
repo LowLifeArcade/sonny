@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import TheWelcome from '../components/TheWelcome.vue'
+import { onMounted, ref } from 'vue';
+import Layout from '~/layouts/default.vue';
+
+const data = ref();
+
+onMounted(async () => {
+    const resp = await fetch('/api/');
+    data.value = await resp.json();
+});
 </script>
 
 <template>
-  <main>
-    <TheWelcome />
-  </main>
+    <Layout>
+        <main>{{ data }}</main>
+    </Layout>
 </template>
